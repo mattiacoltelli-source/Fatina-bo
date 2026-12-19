@@ -30,7 +30,7 @@ h1{font-family:'Abril',Georgia,serif;font-weight:400;font-size:clamp(29px,8.6vw,
 /* arco con luci */
 .arch{--w:min(78vw,330px);position:relative;width:var(--w);aspect-ratio:360/470;margin:0 auto}
 .arch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.arch .photo{position:absolute;left:5.556%;top:6.383%;width:88.889%;height:87.234%;object-fit:cover;object-position:50% 28%;border-radius:calc(var(--w)*.4444) calc(var(--w)*.4444) 6px 6px;box-shadow:0 0 0 5px var(--cream),0 22px 44px rgba(0,0,0,.55);display:block;cursor:zoom-in}
+.arch .photo{position:absolute;left:5.556%;top:6.383%;width:88.889%;height:87.234%;object-fit:cover;object-position:50% 28%;border-radius:calc(var(--w)*.4444) calc(var(--w)*.4444) 6px 6px;box-shadow:0 0 0 5px var(--cream),0 22px 44px rgba(0,0,0,.55);display:block;cursor:default}
 .wire{fill:none;stroke:#2c4a40;stroke-width:1.6}
 .b{opacity:0;animation:on .55s ease-out forwards;animation-delay:calc(var(--i)*48ms + 350ms)}
 @keyframes on{from{opacity:0}to{opacity:1}}
@@ -43,7 +43,7 @@ h1{font-family:'Abril',Georgia,serif;font-weight:400;font-size:clamp(29px,8.6vw,
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:6px 20px 16px;scroll-padding:0 20px;scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
 .ph{flex:0 0 76%;max-width:300px;scroll-snap-align:center;margin:0;padding:12px 12px 14px;background:linear-gradient(180deg,#143a30,#0f2c25);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
-.fr{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px}
+.fr{display:block;width:100%;padding:0;border:0;background:none;cursor:default;border-radius:14px}
 .fr img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:0 0 0 3px var(--cream)}
 .fr:focus-visible,.arch .photo:focus-visible{outline:3px solid var(--yolk);outline-offset:5px}
 figcaption{margin:14px 4px 2px;color:var(--mist);font-size:15px;line-height:1.5;text-wrap:pretty}
@@ -92,18 +92,18 @@ figcaption{margin:14px 4px 2px;color:var(--mist);font-size:15px;line-height:1.5;
   </section>
 
   <h3 class="sect">Le mille facce 🪄</h3>
-  <p class="hint">Scorri di lato · tocca una foto per ingrandirla</p>
+  <p class="hint">Scorri di lato per vederle tutte</p>
   <div class="gal" id="gal">
-    <figure class="ph"><button class="fr" type="button" aria-label="Ingrandisci: Fata Turchina con ali e bacchetta stellata"><img src="1.jpg" alt="Fata Turchina con ali e bacchetta stellata" loading="lazy" decoding="async"></button><figcaption>Fata Turchina esaudisce un solo desiderio. Ed è sempre «dai, ancora una lezione di twerk» ✨</figcaption></figure>
-    <figure class="ph"><button class="fr" type="button" aria-label="Ingrandisci: Regina delle Nevi con corona di cristalli"><img src="2.jpg" alt="Regina delle Nevi con corona di cristalli" loading="lazy" decoding="async"></button><figcaption>Regina delle Nevi: il ghiaccio si scioglie solo a ritmo di twerk. Elsa, fatti da parte ❄️</figcaption></figure>
-    <figure class="ph"><button class="fr" type="button" aria-label="Ingrandisci: Babba Natale davanti al camino"><img src="3.jpg" alt="Babba Natale davanti al camino" loading="lazy" decoding="async"></button><figcaption>Babba Natale: il sacco dei regali lo scuote finché cade tutto 🎅</figcaption></figure>
-    <figure class="ph"><button class="fr" type="button" aria-label="Ingrandisci: Fatina rosa con ali iridescenti"><img src="4.jpg" alt="Fatina rosa con ali iridescenti" loading="lazy" decoding="async"></button><figcaption>Fatina di Bologna: con un colpo di bacino trasforma la zucca in carrozza. Con due, la carrozza in discoteca 🎃</figcaption></figure>
-    <figure class="ph"><button class="fr" type="button" aria-label="Ingrandisci: Elfa con la lingua fuori"><img src="5.jpg" alt="Elfa con la lingua fuori" loading="lazy" decoding="async"></button><figcaption>Elfa fuori servizio: i giocattoli li fa il Polo Nord, i giri di bacino li fa lei 🧝‍♀️</figcaption></figure>
-    <figure class="ph"><button class="fr" type="button" aria-label="Ingrandisci: Elfa del bosco con mantello verde e arco"><img src="6.jpg" alt="Elfa del bosco con mantello verde e arco" loading="lazy" decoding="async"></button><figcaption>Elfa del bosco: arco e frecce di giorno, squat di sera. Legolas ha chiesto un corso 🏹</figcaption></figure>
-    <figure class="ph"><button class="fr" type="button" aria-label="Ingrandisci: Befana Glam con sacco di dolci e scopa rosa"><img src="8.jpg" alt="Befana Glam con sacco di dolci e scopa rosa" loading="lazy" decoding="async"></button><figcaption>Befana Glam: scopa glitterata, sacco di dolci e squat da 40 minuti. Arriva col twerk, non col carbone 🧹</figcaption></figure>
-    <figure class="ph"><button class="fr" type="button" aria-label="Ingrandisci: Hermione con bacchetta e libro"><img src="9.jpg" alt="Hermione con bacchetta e libro" loading="lazy" decoding="async"></button><figcaption>Hermione di Natale: incantesimo preferito? Twerkarum Maxima. Venti punti a Grifondoro ⚡</figcaption></figure>
-    <figure class="ph"><button class="fr" type="button" aria-label="Ingrandisci: Gandalfa con cappello, barba e bastone"><img src="10.jpg" alt="Gandalfa con cappello, barba e bastone" loading="lazy" decoding="async"></button><figcaption>Gandalfa: «Tu non puoi passare»… senza prima aver twerkato. Il Balrog ha chiesto l'abbonamento 🧙</figcaption></figure>
-    <figure class="ph"><button class="fr" type="button" aria-label="Ingrandisci: Elfa con cappello, vestito verde e calze a righe"><img src="11.jpg" alt="Elfa con cappello, vestito verde e calze a righe" loading="lazy" decoding="async"></button><figcaption>Elfa di Bologna, versione ufficiale: reparto giocattoli di giorno, reparto lezioni di twerk la sera 🎁</figcaption></figure>
+    <figure class="ph"><div class="fr"><img src="1.jpg" alt="Fata Turchina con ali e bacchetta stellata" loading="lazy" decoding="async"></div><figcaption>Fata Turchina esaudisce un solo desiderio. Ed è sempre «dai, ancora una lezione di twerk» ✨</figcaption></figure>
+    <figure class="ph"><div class="fr"><img src="2.jpg" alt="Regina delle Nevi con corona di cristalli" loading="lazy" decoding="async"></div><figcaption>Regina delle Nevi: il ghiaccio si scioglie solo a ritmo di twerk. Elsa, fatti da parte ❄️</figcaption></figure>
+    <figure class="ph"><div class="fr"><img src="3.jpg" alt="Babba Natale davanti al camino" loading="lazy" decoding="async"></div><figcaption>Babba Natale: il sacco dei regali lo scuote finché cade tutto 🎅</figcaption></figure>
+    <figure class="ph"><div class="fr"><img src="4.jpg" alt="Fatina rosa con ali iridescenti" loading="lazy" decoding="async"></div><figcaption>Fatina di Bologna: con un colpo di bacino trasforma la zucca in carrozza. Con due, la carrozza in discoteca 🎃</figcaption></figure>
+    <figure class="ph"><div class="fr"><img src="5.jpg" alt="Elfa con la lingua fuori" loading="lazy" decoding="async"></div><figcaption>Elfa fuori servizio: i giocattoli li fa il Polo Nord, i giri di bacino li fa lei 🧝‍♀️</figcaption></figure>
+    <figure class="ph"><div class="fr"><img src="6.jpg" alt="Elfa del bosco con mantello verde e arco" loading="lazy" decoding="async"></div><figcaption>Elfa del bosco: arco e frecce di giorno, squat di sera. Legolas ha chiesto un corso 🏹</figcaption></figure>
+    <figure class="ph"><div class="fr"><img src="8.jpg" alt="Befana Glam con sacco di dolci e scopa rosa" loading="lazy" decoding="async"></div><figcaption>Befana Glam: scopa glitterata, sacco di dolci e squat da 40 minuti. Arriva col twerk, non col carbone 🧹</figcaption></figure>
+    <figure class="ph"><div class="fr"><img src="9.jpg" alt="Hermione con bacchetta e libro" loading="lazy" decoding="async"></div><figcaption>Hermione di Natale: incantesimo preferito? Twerkarum Maxima. Venti punti a Grifondoro ⚡</figcaption></figure>
+    <figure class="ph"><div class="fr"><img src="10.jpg" alt="Gandalfa con cappello, barba e bastone" loading="lazy" decoding="async"></div><figcaption>Gandalfa: «Tu non puoi passare»… senza prima aver twerkato. Il Balrog ha chiesto l'abbonamento 🧙</figcaption></figure>
+    <figure class="ph"><div class="fr"><img src="11.jpg" alt="Elfa con cappello, vestito verde e calze a righe" loading="lazy" decoding="async"></div><figcaption>Elfa di Bologna, versione ufficiale: reparto giocattoli di giorno, reparto lezioni di twerk la sera 🎁</figcaption></figure>
   </div>
   <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -114,16 +114,8 @@ figcaption{margin:14px 4px 2px;color:var(--mist);font-size:15px;line-height:1.5;
   </section>
   <p class="foot">Fatto con amore (e un po' di glitter) ✨</p>
 </main>
-<div id="lb" role="dialog" aria-label="Foto ingrandita"><img alt=""></div>
 <script>
 (function(){
-  var lb=document.getElementById('lb'),li=lb.querySelector('img');
-  function open(im){li.src=im.src;li.alt=im.alt;lb.classList.add('on')}
-  function close(){lb.classList.remove('on')}
-  document.querySelectorAll('.fr').forEach(function(b){b.addEventListener('click',function(){open(b.querySelector('img'))})});
-  document.querySelector('.arch .photo').addEventListener('click',function(){open(this)});
-  lb.addEventListener('click',close);
-  addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   var g=document.getElementById('gal'),ds=document.querySelectorAll('#dots i');
   function dot(){var c=g.children,w=c[0].offsetWidth+14,i=Math.max(0,Math.min(c.length-1,Math.round(g.scrollLeft/w)));
     if(g.scrollLeft+g.clientWidth>=g.scrollWidth-4)i=c.length-1;
