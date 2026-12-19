@@ -85,7 +85,11 @@ figcaption{margin:14px 4px 2px;color:var(--mist);font-size:15px;line-height:1.5;
 @keyframes ppop{50%{transform:scale(1.35)}}
 .pmsg{min-height:1.6em;margin:6px 0 0;color:var(--mist);font-size:15px}
 .pfx{position:absolute;left:50%;top:48%;font-size:22px;pointer-events:none;will-change:transform,opacity}
-@media (prefers-reduced-motion:reduce){.pw.idle,.pw.go,.pw.go img{animation:none}.pw.go{transform:scale(1.06)}}
+.pw.super img{animation:pglow .45s ease-in-out infinite alternate}
+.pw.go.super img{animation:pbop var(--d,.25s) ease-in-out infinite,pglow .45s ease-in-out infinite alternate}
+@keyframes pglow{from{filter:drop-shadow(0 0 8px rgba(255,214,120,.7)) drop-shadow(0 6px 8px rgba(0,0,0,.3)) brightness(1.04)}to{filter:drop-shadow(0 0 22px rgba(255,214,120,1)) drop-shadow(0 0 34px rgba(255,120,170,.65)) drop-shadow(0 6px 8px rgba(0,0,0,.3)) brightness(1.13) saturate(1.15)}}
+.pmsg.sup{color:var(--yolk);font-family:'Abril',Georgia,serif;font-size:17px}
+@media (prefers-reduced-motion:reduce){.pw.idle,.pw.go,.pw.go img,.pw.super img,.pw.go.super img{animation:none}.pw.go{transform:scale(1.06)}.pw.super img{filter:drop-shadow(0 0 18px rgba(255,214,120,.95)) brightness(1.1)}}
 
 .rst{display:inline-block;margin:12px auto 0;padding:7px 14px;font:inherit;font-size:12.5px;line-height:1;color:var(--mist);background:transparent;border:1px solid var(--line);border-radius:999px;opacity:.8;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity .2s,color .2s,border-color .2s}
 .rst:hover,.rst:focus-visible{opacity:1;color:var(--cream);border-color:var(--mist);outline:none}
@@ -175,7 +179,7 @@ figcaption{margin:14px 4px 2px;color:var(--mist);font-size:15px;line-height:1.5;
 (function(){
   var b=document.getElementById('pb'),w=document.getElementById('pw'),nEl=document.getElementById('pn'),mEl=document.getElementById('pm');
   var msgs=[[1,'Si scalda il bacino 🔥'],[10,'Riscaldamento finito, ora si fa sul serio 💃'],[25,'Il Polo Nord ha registrato un terremoto 🌍'],[50,'Le renne hanno chiesto il bis 🦌'],[100,'Cento! Certificato di Twerk Queen 👑'],[200,'Babbo Natale ha già prenotato la lezione 🎅'],[300,'Fermati, il pavimento sta cedendo 😂']];
-  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,n=0,times=[],stop=0,fx=0;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,n=0,times=[],stop=0,fx=0,supT=0;
   try{n=parseInt(localStorage.getItem('twk')||'0',10)||0}catch(e){}
   nEl.textContent=n;if(n){var m0=msgs.filter(function(x){return n>=x[0]}).pop();if(m0)mEl.textContent=m0[1]}
   var EM=['✨','💖','🍑','⭐','💃'];
@@ -196,6 +200,14 @@ figcaption{margin:14px 4px 2px;color:var(--mist);font-size:15px;line-height:1.5;
     w.classList.remove('idle');w.classList.add('go');
     clearTimeout(stop);stop=setTimeout(function(){w.classList.remove('go');w.classList.add('idle')},650);
     spark();if(rate>3)spark();
+    if(n%20===0){                                  // super twerkata ogni 20 tocchi
+      w.classList.add('super');mEl.classList.add('sup');mEl.textContent='SUPER TWERKATA! ✨';
+      for(var k=0;k<6;k++)setTimeout(spark,k*60);
+      clearTimeout(supT);supT=setTimeout(function(){
+        w.classList.remove('super');mEl.classList.remove('sup');
+        var cur=msgs.filter(function(x){return n>=x[0]}).pop();mEl.textContent=cur?cur[1]:'Premi a raffica e guarda cosa succede 🍑';
+      },1800);
+    }
     if(navigator.vibrate)navigator.vibrate(10);
   });
   var rb=document.getElementById('prst'),rt=0;
@@ -204,7 +216,7 @@ figcaption{margin:14px 4px 2px;color:var(--mist);font-size:15px;line-height:1.5;
     clearTimeout(rt);rt=0;rb.textContent='↺ Azzera';rb.classList.remove('ask');
     n=0;times=[];nEl.textContent=0;try{localStorage.removeItem('twk')}catch(e){}
     mEl.textContent='Premi a raffica e guarda cosa succede 🍑';
-    clearTimeout(stop);w.classList.remove('go');w.classList.add('idle');
+    clearTimeout(stop);clearTimeout(supT);w.classList.remove('go','super');mEl.classList.remove('sup');w.classList.add('idle');
   });
 })();
 </script>
