@@ -65,6 +65,27 @@ figcaption{margin:14px 4px 2px;color:var(--mist);font-size:15px;line-height:1.5;
 .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,22,.55) 0%,rgba(6,20,22,.4) 25%,rgba(6,20,22,.3) 100%)}
 .sect,.hint,.foot{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(7,26,23,.95)}
 @media (min-width:700px){.bg{position:fixed;height:100vh;height:100lvh;background:#071a17 url(bg.jpg) center bottom/cover no-repeat;transform:translate3d(0,0,0);will-change:transform;contain:strict}.bg:after{background:rgba(6,20,22,.66)}}
+
+/* pesca che twerka */
+.peach{margin:0;padding:18px 14px 16px;background:linear-gradient(180deg,rgba(20,58,48,.92),rgba(15,44,37,.92));border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 30px rgba(0,0,0,.35);text-align:center}
+.pbtn{position:relative;display:block;width:min(70vw,280px);margin:4px auto 0;padding:14px 0 6px;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border-radius:20px}
+.pbtn:focus-visible{outline:3px solid var(--yolk);outline-offset:4px}
+.pgl{position:absolute;left:50%;bottom:12px;width:64%;height:14px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);border-radius:50%;pointer-events:none}
+.pw{display:block;transform-origin:50% 92%;will-change:transform}
+.pw img{display:block;width:100%;height:auto;transform-origin:50% 100%;will-change:transform;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.pw.idle{animation:pidle 2.8s ease-in-out infinite}
+@keyframes pidle{0%,100%{transform:scale(1)}50%{transform:scale(1.035,.98)}}
+.pw.go{animation:psway var(--d2,.5s) ease-in-out infinite}
+.pw.go img{animation:pbop var(--d,.25s) ease-in-out infinite}
+@keyframes psway{0%,100%{transform:rotate(-7deg) translateX(-8px)}50%{transform:rotate(7deg) translateX(8px)}}
+@keyframes pbop{0%,100%{transform:translateY(0) scale(1.06,.92)}50%{transform:translateY(-14px) scale(.95,1.07)}}
+.pcnt{margin:10px 0 0;font-family:'Abril',Georgia,serif;font-size:26px;line-height:1.1}
+.pcnt b{color:var(--yolk);font-weight:400;display:inline-block;min-width:1.2ch}
+.pcnt b.pop{animation:ppop .22s ease-out}
+@keyframes ppop{50%{transform:scale(1.35)}}
+.pmsg{min-height:1.6em;margin:6px 0 0;color:var(--mist);font-size:15px}
+.pfx{position:absolute;left:50%;top:48%;font-size:22px;pointer-events:none;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.pw.idle,.pw.go,.pw.go img{animation:none}.pw.go{transform:scale(1.06)}}
 </style>
 </head>
 <body>
@@ -107,6 +128,18 @@ figcaption{margin:14px 4px 2px;color:var(--mist);font-size:15px;line-height:1.5;
   </div>
   <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
+
+  <h3 class="sect">Twerk di Natale 🍑</h3>
+  <p class="hint">Premi a raffica la pesca e guarda cosa succede</p>
+  <div class="peach">
+    <button class="pbtn" id="pb" type="button" aria-label="Premi a raffica per far twerkare la pesca">
+      <span class="pgl"></span>
+      <span class="pw idle" id="pw"><img src="img/peach.png" alt="Pesca in perizoma leopardato" width="440" height="466" decoding="async"></span>
+    </button>
+    <p class="pcnt"><b id="pn">0</b> twerkate</p>
+    <p class="pmsg" id="pm" aria-live="polite">Premi a raffica e guarda cosa succede 🍑</p>
+  </div>
+
   <section class="xmas">
     <div class="row" aria-hidden="true">🎄🍑🔔</div>
     <p class="big">Buon Natale!</p>
@@ -131,6 +164,35 @@ figcaption{margin:14px 4px 2px;color:var(--mist);font-size:15px;line-height:1.5;
     x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.8)';
     for(var i=0;i<N;i++){var f=F[i];f.y+=f.v;f.p+=.02;f.x+=Math.sin(f.p)*.4;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('pb'),w=document.getElementById('pw'),nEl=document.getElementById('pn'),mEl=document.getElementById('pm');
+  var msgs=[[1,'Si scalda il bacino 🔥'],[10,'Riscaldamento finito, ora si fa sul serio 💃'],[25,'Il Polo Nord ha registrato un terremoto 🌍'],[50,'Le renne hanno chiesto il bis 🦌'],[100,'Cento! Certificato di Twerk Queen 👑'],[200,'Babbo Natale ha già prenotato la lezione 🎅'],[300,'Fermati, il pavimento sta cedendo 😂']];
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,n=0,times=[],stop=0,fx=0;
+  try{n=parseInt(localStorage.getItem('twk')||'0',10)||0}catch(e){}
+  nEl.textContent=n;if(n){var m0=msgs.filter(function(x){return n>=x[0]}).pop();if(m0)mEl.textContent=m0[1]}
+  var EM=['✨','💖','🍑','⭐','💃'];
+  function spark(){
+    if(reduce||fx>14)return;fx++;
+    var s=document.createElement('span');s.className='pfx';s.textContent=EM[Math.floor(Math.random()*EM.length)];b.appendChild(s);
+    var dx=(Math.random()*2-1)*120,dy=-(60+Math.random()*80);
+    s.animate([{transform:'translate(-50%,0) scale(.6)',opacity:1},{transform:'translate(calc(-50% + '+dx+'px),'+dy+'px) scale(1.2)',opacity:0}],{duration:700+Math.random()*300,easing:'ease-out'}).onfinish=function(){s.remove();fx--};
+  }
+  b.addEventListener('click',function(){
+    n++;nEl.textContent=n;nEl.classList.remove('pop');void nEl.offsetWidth;nEl.classList.add('pop');
+    try{localStorage.setItem('twk',n)}catch(e){}
+    var hit=msgs.filter(function(x){return x[0]===n})[0];if(hit)mEl.textContent=hit[1];
+    var t=performance.now();times.push(t);times=times.filter(function(x){return t-x<1200});
+    var rate=times.length;                     // tocchi nell'ultimo 1,2 s
+    var d=Math.max(.16,.34-rate*.03);          // più si preme, più va veloce
+    w.style.setProperty('--d',d+'s');w.style.setProperty('--d2',(d*2)+'s');
+    w.classList.remove('idle');w.classList.add('go');
+    clearTimeout(stop);stop=setTimeout(function(){w.classList.remove('go');w.classList.add('idle')},650);
+    spark();if(rate>3)spark();
+    if(navigator.vibrate)navigator.vibrate(10);
+  });
 })();
 </script>
 </body>
